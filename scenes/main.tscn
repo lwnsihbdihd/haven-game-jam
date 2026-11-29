@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c64yfexktv616" path="res://scenes/main_menu.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://y1oump0lcop3" path="res://scenes/pause_menu.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://5dorof1xkybg" path="res://scenes/level_select.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bxj63cn4q8vqx" path="res://scenes/level_transition.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=181867905]
 script = ExtResource("1_sugp2")
@@ -33,3 +34,5 @@ offset_right = 636.0
 offset_bottom = 356.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="LevelTransition" parent="." unique_id=828437278 instance=ExtResource("6_tefeu")]
