@@ -15,8 +15,13 @@ func _new_tween() -> void:
 
 func _fade_in():
 	_new_tween()
-	_tween.tween_property(color_rect, "modulate:a", 1, .2)
+	_tween.tween_property(color_rect, "modulate:a", 1, .4)
+	await _tween.finished
+	_tween.stop()
 
 
 func _fade_out():
-	_tween.tween_property(color_rect, "modulate:a", 0, .2)
+	_new_tween()
+	_tween.tween_property(color_rect, "modulate:a", 0, .4)
+	await _tween.finished
+	_tween.stop()

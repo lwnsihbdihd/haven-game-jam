@@ -89,7 +89,7 @@ func _select_level(level_number: int) -> void:
 
 func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	
-	level_transition._fade_in()
+	await level_transition._fade_in()
 	
 	# Destroy current level
 	if current_level_root:
@@ -106,7 +106,7 @@ func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	if destroy_corpses:
 		_destroy_corpses()
 		
-	level_transition._fade_out()
+	await level_transition._fade_out()
 	
 	
 	# get player camera to change the camera limits as per level
