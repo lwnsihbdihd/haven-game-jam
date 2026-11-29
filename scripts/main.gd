@@ -9,6 +9,8 @@ var is_paused: bool = false
 var current_level_root: Node = null
 var level: int = 1
 
+@onready var level_transition: CanvasLayer = $LevelTransition
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		_pause_game()
@@ -87,6 +89,8 @@ func _select_level(level_number: int) -> void:
 
 func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	
+	await level_transition._fade_in()
+	
 	# Destroy current level
 	if current_level_root:
 		current_level_root.queue_free()
@@ -101,6 +105,9 @@ func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	
 	if destroy_corpses:
 		_destroy_corpses()
+		
+	await level_transition._fade_out()
+	
 	
 	# get player camera to change the camera limits as per level
 	var player = current_level_root.get_node_or_null("Player")
