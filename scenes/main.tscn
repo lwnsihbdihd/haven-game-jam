@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://chk02s5od5mnt"]
 
 [ext_resource type="Script" uid="uid://du1yipoebnrgi" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="AudioStream" uid="uid://i41qp4d2r6np" path="res://assets/sound/Jungle.mp3" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c64yfexktv616" path="res://scenes/main_menu.tscn" id="3_jyhfs"]
-[ext_resource type="AudioStream" uid="uid://by73mtvoqefox" path="res://assets/sound/better game.wav" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://y1oump0lcop3" path="res://scenes/pause_menu.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://5dorof1xkybg" path="res://scenes/level_select.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bxj63cn4q8vqx" path="res://scenes/level_transition.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=181867905]
 script = ExtResource("1_sugp2")
 
 [node name="bgMusic" type="AudioStreamPlayer2D" parent="." unique_id=851614255]
 process_mode = 3
-stream = ExtResource("3_sugp2")
+stream = ExtResource("2_tbgi4")
 autoplay = true
 
 [node name="Corpses" type="Node2D" parent="." unique_id=608289455]
@@ -21,3 +23,16 @@ visible = false
 
 [node name="MainMenu" parent="." unique_id=334783128 instance=ExtResource("3_jyhfs")]
 process_mode = 3
+
+[node name="LevelSelect" parent="." unique_id=120711878 instance=ExtResource("5_tbgi4")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 636.0
+offset_top = 356.0
+offset_right = 636.0
+offset_bottom = 356.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="LevelTransition" parent="." unique_id=828437278 instance=ExtResource("6_tefeu")]

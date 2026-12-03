@@ -2,11 +2,14 @@ extends Node2D
 
 var main_menu: Node = null
 var pause_menu: Node = null
+var level_menu: Node = null
 
 var is_paused: bool = false
 
 var current_level_root: Node = null
 var level: int = 1
+
+@onready var level_transition: CanvasLayer = $LevelTransition
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -16,35 +19,41 @@ func _unhandled_input(event: InputEvent) -> void:
 func _ready() -> void:
 	main_menu = get_node("MainMenu")
 	pause_menu = get_node("PauseMenu")
+	level_menu = get_node("LevelSelect")
+
 	_setup_main_menu(main_menu)
-	_set_up_pause_menu(pause_menu)
+	_setup_pause_menu(pause_menu)
+	_setup_level_menu(level_menu)
 
 func _setup_main_menu(menu: Node) -> void:
 	var play = menu.get_node_or_null("PlayButton")
 	if play:
 		play.pressed.connect(_press_play)
-	var quit = menu.get_node_or_null("QuitButton")
-	if quit:
-		quit.pressed.connect(_quit_game)
+	var level_select = menu.get_node_or_null("LevelsButton")
+	if level_select:
+		level_select.pressed.connect(_open_level_menu)
 
 func _press_play() -> void:
 	main_menu.visible = false
+	level_menu.visible = false
 	_load_level(level, true)
 
 func _go_to_main_menu() -> void:
 	get_tree().paused = false
 	pause_menu.visible = false
+	level_menu.visible = false
 	main_menu.visible = true
 	
 	if current_level_root:
 		current_level_root.queue_free()
 		
-func _quit_game() -> void:
-	get_tree().quit()
+func _open_level_menu() -> void:
+	main_menu.visible = false
+	level_menu.visible = true
 
 	# PAUSE MENU
 
-func _set_up_pause_menu(menu: Node) -> void:
+func _setup_pause_menu(menu: Node) -> void:
 	var main_Menu = menu.get_node_or_null("PausePanel/MainMenuButton")
 	if main_Menu:
 		main_Menu.pressed.connect(_go_to_main_menu)
@@ -66,7 +75,21 @@ func _pause_game() -> void:
 			get_tree().paused = false
 			return
 
+func _setup_level_menu(menu: Node) -> void:
+	var grid = menu.get_node("LevelMenu/ClipControl/GridContainer")
+	
+	for box in grid.get_children():
+		box.connect("level_selected", _select_level)
+
+func _select_level(level_number: int) -> void:
+	level = level_number
+	main_menu.visible = false
+	level_menu.visible = false
+	_load_level(level, true)
+
 func _load_level(level_number: int, destroy_corpses: bool) -> void:
+	
+	await level_transition._fade_in()
 	
 	# Destroy current level
 	if current_level_root:
@@ -82,6 +105,9 @@ func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	
 	if destroy_corpses:
 		_destroy_corpses()
+		
+	await level_transition._fade_out()
+	
 	
 	# get player camera to change the camera limits as per level
 	var player = current_level_root.get_node_or_null("Player")
@@ -93,7 +119,7 @@ func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	elif level_number == 3:
 		camera.limit_right = 560
 	elif level_number == 4:
-		camera.limit_right = 400
+		camera.limit_right = 496
 
 func _set_up_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
@@ -112,7 +138,6 @@ func _set_up_hud(level_root: Node) -> void:
 
 func _reset_level() -> void:
 	_load_level(level, true)
-	
 
 func _add_corpse(body) -> void:
 	if body.name == "Player":
@@ -120,10 +145,8 @@ func _add_corpse(body) -> void:
 		var corpse = Corpse.instantiate()
 		$Corpses.call_deferred("add_child", corpse)
 		corpse.position = body.position
-		_tp_player(52, -8, body)
-		body.revive.call_deferred()
-		#body.die()
-		#call_deferred("_load_level", 1)
+		body.die()
+		call_deferred("_load_level", level, false)
 
 func _next_level(body) -> void:
 	if body.name == "Player":
@@ -134,14 +157,7 @@ func _next_level(body) -> void:
 func _destroy_corpses() -> void:
 	var corpses = get_node("Corpses")
 	if corpses:
-		print("corpses node found")
 		for corpse in corpses.get_children():
-			print("corpse found")
 			corpse.queue_free()
 	else:
 		return
-
-
-func _tp_player(x: float, y: float, player: Node) -> void:
-	player.position = Vector2(x, y)
-	player.velocity = Vector2(0, 0)

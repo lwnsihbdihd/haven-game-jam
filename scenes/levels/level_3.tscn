@@ -114,8 +114,9 @@ texture = ExtResource("2_fmg3e")
 4:1/0 = 0
 5:1/0 = 0
 6:1/0 = 0
-6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8)
 7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, 8, -8, 8)
 8:1/0 = 0
 8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 9:1/0 = 0
@@ -160,6 +161,7 @@ texture = ExtResource("2_fmg3e")
 1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:5/0 = 0
 3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:5/0 = 0
 5:5/0 = 0
 5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -174,6 +176,7 @@ texture = ExtResource("2_fmg3e")
 1:6/0 = 0
 1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:6/0 = 0
 5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:6/0 = 0
@@ -187,8 +190,11 @@ texture = ExtResource("2_fmg3e")
 1:7/0 = 0
 1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, 8, -8, 8)
 3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8)
 5:7/0 = 0
 5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:7/0 = 0
@@ -201,6 +207,7 @@ texture = ExtResource("2_fmg3e")
 1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:8/0 = 0
 3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:8/0 = 0
 5:8/0 = 0
 5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -211,12 +218,14 @@ texture = ExtResource("2_fmg3e")
 1:9/0 = 0
 1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:9/0 = 0
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:9/0 = 0
 5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:10/0 = 0
 1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:10/0 = 0
 3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:10/0 = 0
 5:10/0 = 0
 5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -249,22 +258,22 @@ position = Vector2(64, -8)
 [node name="Hazards" type="Node2D" parent="." unique_id=463982649]
 
 [node name="Hazard" parent="Hazards" unique_id=69432172 instance=ExtResource("4_fkk1g")]
-position = Vector2(184, 8)
+position = Vector2(184, 9)
 
 [node name="Hazard2" parent="Hazards" unique_id=1156537313 instance=ExtResource("4_fkk1g")]
-position = Vector2(200, 8)
+position = Vector2(200, 9)
 
 [node name="Hazard3" parent="Hazards" unique_id=690807019 instance=ExtResource("4_fkk1g")]
-position = Vector2(296, 8)
+position = Vector2(296, 9)
 
 [node name="Hazard4" parent="Hazards" unique_id=997374777 instance=ExtResource("4_fkk1g")]
-position = Vector2(312, 8)
+position = Vector2(312, 9)
 
 [node name="Hazard5" parent="Hazards" unique_id=1786121030 instance=ExtResource("4_fkk1g")]
-position = Vector2(328, 8)
+position = Vector2(328, 9)
 
 [node name="Hazard6" parent="Hazards" unique_id=82385775 instance=ExtResource("4_fkk1g")]
-position = Vector2(344, 8)
+position = Vector2(344, 9)
 
 [node name="Exit" parent="." unique_id=46624582 instance=ExtResource("5_ftfob")]
 position = Vector2(482, -60)
