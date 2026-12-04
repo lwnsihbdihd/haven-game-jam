@@ -9,7 +9,7 @@ var is_paused: bool = false
 var current_level_root: Node = null
 var level: int = 1
 
-var camera_limit: Array = [496, 480, 560, 496]
+var camera_limit: Array = [496, 480, 560, 496, 592, 748]
 
 @onready var level_transition: CanvasLayer = $LevelTransition
 
