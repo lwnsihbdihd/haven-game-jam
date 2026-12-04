@@ -18,6 +18,12 @@ var start_frame_count: bool = false
 var coyote_frames: int = 3
 
 func _physics_process(delta: float) -> void:
+	if not is_alive:
+		return
+	
+	if not can_move:
+		velocity = Vector2(0, 0)
+	
 	if start_frame_count:
 		frame_count += 1
 	
@@ -29,15 +35,10 @@ func _physics_process(delta: float) -> void:
 	elif frame_count < coyote_frames and start_frame_count:
 		can_jump = true
 	
-	if not is_alive:
-		return
-	
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
 	if can_move:
-		
+		# Add the gravity.
+		if not is_on_floor():
+			velocity += get_gravity() * delta
 		if is_on_floor():
 			can_jump = true
 			just_jumped = false
