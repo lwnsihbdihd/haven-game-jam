@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c61f4wqf3l378"]
 
-[ext_resource type="Texture2D" uid="uid://ifb4wc6dolgk" path="res://assets/images/player/haven-player-corpse.png" id="1_liquy"]
+[ext_resource type="Texture2D" uid="uid://d32c0fy7oeo2n" path="res://assets/images/Stare Closed.png" id="1_liquy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujbg4"]
 size = Vector2(16, 16)
@@ -10,6 +10,7 @@ collision_layer = 8
 collision_mask = 3
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=178240924]
+scale = Vector2(0.167, 0.167)
 texture = ExtResource("1_liquy")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=989002653]

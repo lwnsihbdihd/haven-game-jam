@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c8wfyqillwgd3" path="res://scenes/hazard.tscn" id="5_l37oo"]
 [ext_resource type="PackedScene" uid="uid://dqj8pcrj028ef" path="res://scenes/hud.tscn" id="5_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://ifbjtwpknm1q" path="res://scenes/exit.tscn" id="6_qpwj6"]
+[ext_resource type="Texture2D" uid="uid://digx2l20plh08" path="res://assets/images/sky.png" id="10_qsp8v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fcfvj"]
 texture = ExtResource("2_fiq81")
@@ -490,3 +491,9 @@ position = Vector2(264, 9)
 
 [node name="Exit" parent="." unique_id=46624582 instance=ExtResource("6_qpwj6")]
 position = Vector2(406, -49)
+
+[node name="bg" type="Sprite2D" parent="." unique_id=663024707]
+z_index = -4096
+position = Vector2(279, -211)
+scale = Vector2(3, 3)
+texture = ExtResource("10_qsp8v")

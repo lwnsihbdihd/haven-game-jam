@@ -145,6 +145,10 @@ func _add_corpse(body) -> void:
 		var corpse = Corpse.instantiate()
 		$Corpses.call_deferred("add_child", corpse)
 		corpse.position = body.position
+		if body.get_node("Sprite").flip_h == false:
+			corpse.get_node("Sprite").flip_h = false
+		elif body.get_node("Sprite").flip_h == true:
+			corpse.get_node("Sprite").flip_h = true
 		body.die()
 		call_deferred("_load_level", level, false)
 

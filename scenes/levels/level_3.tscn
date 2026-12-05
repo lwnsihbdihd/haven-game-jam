@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://5khiqx5cjlqc" path="res://assets/tilesheets/tileset-deco-2.png" id="2_ugcn1"]
 [ext_resource type="Texture2D" uid="uid://dh8h32vdw2egt" path="res://assets/tilesheets/tileset-solid.png" id="3_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://ddah0dm8qi5ak" path="res://scenes/Player.tscn" id="3_ftfob"]
+[ext_resource type="Texture2D" uid="uid://digx2l20plh08" path="res://assets/images/sky.png" id="3_pimnq"]
 [ext_resource type="PackedScene" uid="uid://c8wfyqillwgd3" path="res://scenes/hazard.tscn" id="4_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://ifbjtwpknm1q" path="res://scenes/exit.tscn" id="5_ftfob"]
 [ext_resource type="PackedScene" uid="uid://dqj8pcrj028ef" path="res://scenes/hud.tscn" id="6_fkk1g"]
@@ -339,6 +340,12 @@ sources/1 = SubResource("TileSetAtlasSource_pimnq")
 [node name="Deco" type="TileMapLayer" parent="Map" unique_id=523150411]
 tile_map_data = PackedByteArray("AAAGAP//AAADAAQAAAAFAP//AAABAAQAAAAIAP7/AQAAAAQAAAAIAP//AQAAAAUAAAAJAP3/AQABAAMAAAAJAP7/AQABAAQAAAAJAP//AQABAAUAAAAKAP7/AQACAAQAAAAKAP//AQACAAUAAAAOAP7/AQAGAAIAAAAOAP//AQAGAAMAAAAPAP7/AQAHAAIAAAAPAP//AQAHAAMAAAAYAP3/AQAGAAIAAAAYAP7/AQAGAAMAAAAZAP3/AQAHAAIAAAAZAP7/AQAHAAMAAAAeAPz/AQAFAAQAAAAeAP3/AQAFAAUAAAAfAPz/AQAGAAQAAAAfAP3/AQAGAAUAAAAeAPr/AQADAAQAAAAeAPv/AQADAAUAAAAfAPr/AQAEAAQAAAAfAPv/AQAEAAUAAAAeAPn/AQABAAEAAAAfAPj/AQACAAAAAAAgAPj/AQADAAAAAAAgAPn/AQADAAEAAAAfAPn/AQAGAAEAAAAeAPj/AQAFAAAAAAAdAPj/AQAAAAAAAAAdAPn/AQAAAAEAAAAaAP7/AAAJAAQAAAAQAP//AAABAAMAAAARAP//AAADAAMAAAA=")
 tile_set = SubResource("TileSet_yme8y")
+
+[node name="bg" type="Sprite2D" parent="Map/Deco" unique_id=981355648]
+z_index = -4096
+position = Vector2(279, -211)
+scale = Vector2(3, 3)
+texture = ExtResource("3_pimnq")
 
 [node name="Hazard" type="TileMapLayer" parent="Map" unique_id=1658991166]
 tile_map_data = PackedByteArray("AAALAAAAAAAFAAcAAAAMAAAAAAAGAAcAAAASAAAAAAAGAAcAAAATAAAAAAAFAAgAAAAUAAAAAAAGAAcAAAAVAAAAAAAFAAcAAAA=")
