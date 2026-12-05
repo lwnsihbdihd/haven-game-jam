@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfrkjvwxgq41d"]
 
 [ext_resource type="Script" uid="uid://ced5sccdhyd2m" path="res://scripts/killbert.gd" id="1_cm7o4"]
-[ext_resource type="Texture2D" uid="uid://btnm50ewsdnd7" path="res://icon.svg" id="1_ovd7k"]
+[ext_resource type="Texture2D" uid="uid://bu2a4arrebrd1" path="res://assets/images/killbert.png" id="2_cm7o4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxlxw"]
 size = Vector2(132, 128)
@@ -14,8 +14,9 @@ script = ExtResource("1_cm7o4")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1616324077]
 use_parent_material = true
-texture = ExtResource("1_ovd7k")
-flip_v = true
+position = Vector2(0, -65)
+scale = Vector2(4, 4)
+texture = ExtResource("2_cm7o4")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=339127487]
 shape = SubResource("RectangleShape2D_rxlxw")
