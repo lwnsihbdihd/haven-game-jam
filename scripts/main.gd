@@ -9,6 +9,8 @@ var is_paused: bool = false
 var current_level_root: Node = null
 var level: int = 1
 
+var camera_limit: Array = [496, 480, 560, 496, 768, 768]
+
 @onready var level_transition: CanvasLayer = $LevelTransition
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,14 +114,12 @@ func _load_level(level_number: int, destroy_corpses: bool) -> void:
 	# get player camera to change the camera limits as per level
 	var player = current_level_root.get_node_or_null("Player")
 	var camera = player.get_node("Camera")
-	if level_number == 1:
-		camera.limit_right = 496
-	elif level_number == 2:
-		camera.limit_right = 480
-	elif level_number == 3:
-		camera.limit_right = 560
-	elif level_number == 4:
-		camera.limit_right = 496
+
+	if level_number != null:
+		if level_number < camera_limit.size():
+			camera.limit_right = camera_limit [level_number-1]
+		else:
+			camera.limit_right = camera_limit [-1]
 
 func _set_up_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
