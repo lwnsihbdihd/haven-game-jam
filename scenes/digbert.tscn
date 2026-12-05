@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://braitx4hcgy5b"]
 
 [ext_resource type="Script" uid="uid://crmcak3dhg4vf" path="res://scripts/digbert.gd" id="1_h88a2"]
-[ext_resource type="Texture2D" uid="uid://m6npvq2mn5yi" path="res://assets/images/lamp pole.png" id="1_iyx75"]
+[ext_resource type="Texture2D" uid="uid://dr817biehptbm" path="res://assets/images/drillbert.png" id="2_h88a2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujbg4"]
-size = Vector2(36, 96)
+size = Vector2(88, 56)
 
 [node name="Digbert" type="Area2D" unique_id=1933923245]
 scale = Vector2(0.25, 0.25)
@@ -13,7 +13,7 @@ collision_mask = 12
 script = ExtResource("1_h88a2")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1104358195]
-texture = ExtResource("1_iyx75")
+texture = ExtResource("2_h88a2")
 
 [node name="Collisionbox" type="CollisionShape2D" parent="." unique_id=722011629]
 shape = SubResource("RectangleShape2D_ujbg4")
